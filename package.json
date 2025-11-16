@@ -1,0 +1,29 @@
+{
+  "name": "thi-platform",
+  "version": "1.0.0",
+  "description": "THI Platform - Multi-tenant SaaS for Quality Management and Motivation",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "admin-portal",
+    "curator-portal",
+    "mentor-portal",
+    "widget",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:*",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:admin": "npm run dev --workspace=admin-portal",
+    "dev:curator": "npm run dev --workspace=curator-portal",
+    "dev:mentor": "npm run dev --workspace=mentor-portal",
+    "dev:widget": "npm run dev --workspace=widget",
+    "build": "npm run build --workspaces",
+    "db:migrate": "npm run migrate --workspace=backend",
+    "db:seed": "npm run seed --workspace=backend"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5"
+  }
+}
+
